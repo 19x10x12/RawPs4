@@ -1,0 +1,10 @@
+set(LOADER_SOURCES src/ImageMapper.cpp)
+if(WIN32)
+    list(APPEND LOADER_SOURCES src/PlatformMemory_win.cpp)
+else()
+    list(APPEND LOADER_SOURCES src/PlatformMemory_posix.cpp)
+endif()
+
+add_library(rawps4_loader STATIC ${LOADER_SOURCES})
+target_include_directories(rawps4_loader PUBLIC include)
+target_link_libraries(rawps4_loader PUBLIC rawps4_elf)
